@@ -1,6 +1,23 @@
 library(tidyverse)
 library(emmeans)
 
+# helper: fit log10(Fitness) ~ Starting per treatment and build a caption string
+# (matches what geom_smooth(method = "lm") draws on a log10 y-axis)
+make_eq_caption <- function(df) {
+  df %>%
+    group_by(Treatment) %>%
+    group_modify(~ {
+      m  <- lm(log10(Fitness) ~ Starting, data = .x)
+      a  <- coef(m)[1]
+      b  <- coef(m)[2]
+      r2 <- summary(m)$r.squared
+      tibble(label = sprintf("%s:  log10(Fitness) = %.3f %s %.3f × Starting   (R² = %.2f)",
+                             .y$Treatment, a, ifelse(b >= 0, "+", "−"), abs(b), r2))
+    }) %>%
+    pull(label) %>%
+    paste(collapse = "\n")
+}
+
 #starting vs cheater fitness
 data <- read_csv("cheaterfitness/cheatingfitnesssummary.csv")
 
@@ -14,47 +31,55 @@ data1$Treatment <- gsub("WT", "PAO1", data1$Treatment)
 data1$Treatment <- gsub("OSA", "ssg", data1$Treatment)
 data1$Treatment <- gsub("QS", "lasR∆rhlR", data1$Treatment)
 
+# equations (computed AFTER renaming so labels match the legend)
+eq1 <- make_eq_caption(data1)
+
 #make graph
 plot1 <- ggplot(data1, aes(x = Starting, y = Fitness, color = Treatment)) +
-  geom_point(size = 3) +             # Add points
-  geom_smooth(method = "lm", se = FALSE) +  # Add a regression line
-  scale_y_log10() +                  # Transform y-axis to log10 scale
-  theme_minimal(base_size = 24) +                  # Apply a minimal theme
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_y_log10() +
+  theme_minimal(base_size = 24) +
   labs(
     title = "Cheater Fitness vs Starting",
     x = "Starting",
     y = "Fitness (log10 scale)",
-    color = "Treatment"
-  )
+    color = "Treatment",
+    caption = eq1
+  ) +
+  theme(plot.caption = element_text(hjust = 0, size = 16, lineheight = 1.1))
 
-ggsave("Figures1202/CheaterFitness.png", plot = plot1, width = 15, height = 5, dpi = 300, bg = 'white')
+ggsave("Figures/CheaterFitness.png", plot = plot1, width = 15, height = 7, dpi = 300, bg = 'white')
 
 
 #invasion figure
 unique(data$Treatment)
 
 list2 <- c("∆ssg Fitness (against PAO1)",
-          "PAO1 Fitness (against ∆wbpL)",
-          "PAO1 Fitness (against ∆ssg)")
+           "PAO1 Fitness (against ∆wbpL)",
+           "PAO1 Fitness (against ∆ssg)")
 
 data2 <- data %>%
   filter(Treatment %in% list2)
 
+eq2 <- make_eq_caption(data2)
+
 #make graph
 plot2 <- ggplot(data2, aes(x = Starting, y = Fitness, color = Treatment)) +
-  geom_point(size = 3) +             # Add points
-  geom_smooth(method = "lm", se = FALSE) +  # Add a regression line
-  scale_y_log10() +                  # Transform y-axis to log10 scale
-  theme_minimal(base_size = 24) +                  # Apply a minimal theme
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_y_log10() +
+  theme_minimal(base_size = 24) +
   labs(
     title = "Invasion Tests",
     x = "Starting",
     y = "Fitness (log10 scale)",
-    color = "Treatment"
-  )
+    color = "Treatment",
+    caption = eq2
+  ) +
+  theme(plot.caption = element_text(hjust = 0, size = 16, lineheight = 1.1))
 
-ggsave("Figures1202/Invasion.png", plot = plot2, width = 15, height = 5, dpi = 300, bg = 'white')
-
+ggsave("Figures/Invasion.png", plot = plot2, width = 15, height = 6.5, dpi = 300, bg = 'white')
 
 #stats
 #TEST 1: are Treatments signif different at Starting 0.1 (aka 1/10)

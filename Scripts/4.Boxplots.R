@@ -156,7 +156,7 @@ color_mapping <- c("cross_mean" = "black",
 plot1 <- ggplot(long_control_asocial, aes(x = Metric, y = Value, fill = Metric)) +
   geom_boxplot() +
   scale_fill_manual(values = color_mapping) +  # Apply custom colors
-  facet_wrap(~ Treatment, scales = "free_y", 
+  facet_wrap(~ Treatment, scales = "fixed", 
              labeller = labeller(Treatment = function(x) str_wrap(x, width = 5))) +  # Wrap facet labels
   theme_minimal() +
   labs(x = "Metric",
@@ -167,15 +167,14 @@ plot1 <- ggplot(long_control_asocial, aes(x = Metric, y = Value, fill = Metric))
     axis.title.x = element_text(size = 18),  # Increase x-axis title size
     axis.title.y = element_text(size = 20),  # Increase y-axis title size
     strip.text = element_text(size = 24),  # Increase facet label size
-  ) +
-  coord_cartesian(ylim = c(-0.1, 0.2))
+  )
 
-ggsave("asocial_controls_boxplot.png", plot = plot1, width = 20, height = 5, dpi = 300, bg = 'white')
+ggsave("Figures/asocial_controls_boxplot.png", plot = plot1, width = 20, height = 5, dpi = 300, bg = 'white')
 
 plot2 <- ggplot(long_control_social, aes(x = Metric, y = Value, fill = Metric)) +
   geom_boxplot() +
   scale_fill_manual(values = color_mapping) +  # Apply custom colors
-  facet_wrap(~ Treatment, scales = "free_y", 
+  facet_wrap(~ Treatment, scales = "fixed", 
              labeller = labeller(Treatment = function(x) str_wrap(x, width = 5))) +  # Wrap facet labels
   theme_minimal() +
   labs(x = "Metric",
@@ -186,15 +185,14 @@ plot2 <- ggplot(long_control_social, aes(x = Metric, y = Value, fill = Metric)) 
     axis.title.x = element_text(size = 18),  # Increase x-axis title size
     axis.title.y = element_text(size = 20),  # Increase y-axis title size
     strip.text = element_text(size = 24),  # Increase facet label size
-  ) +
-  coord_cartesian(ylim = c(-0.1, 0.2))
+  )
 
-ggsave("social_controls_boxplot.png", plot = plot2, width = 15, height = 5, dpi = 300, bg = 'white')
+ggsave("Figures/social_controls_boxplot.png", plot = plot2, width = 15, height = 5, dpi = 300, bg = 'white')
 
 plot3 <- ggplot(long_cheats_asocial, aes(x = Metric, y = Value, fill = Metric)) +
   geom_boxplot() +
   scale_fill_manual(values = color_mapping) +  # Apply custom colors
-  facet_wrap(~ Treatment, scales = "free_y", nrow = 1, 
+  facet_wrap(~ Treatment, scales = "fixed", nrow = 1, 
              labeller = labeller(Treatment = function(x) str_wrap(x, width = 10))) +  # Wrap facet labels
   theme_minimal() +
   labs(x = "",
@@ -205,15 +203,14 @@ plot3 <- ggplot(long_cheats_asocial, aes(x = Metric, y = Value, fill = Metric)) 
     axis.title.x = element_text(size = 18),  # Increase x-axis title size
     axis.title.y = element_text(size = 20),  # Increase y-axis title size
     strip.text = element_text(size = 18),  # Increase facet label size
-  ) +
-  coord_cartesian(ylim = c(-0.1, 0.2))
+  )
 
-ggsave("asocial_cheats_boxplot.png", plot = plot3, width = 20, height = 5, dpi = 300, bg = 'white')
+ggsave("Figures/asocial_cheats_boxplot.png", plot = plot3, width = 20, height = 5, dpi = 300, bg = 'white')
 
 plot4 <- ggplot(long_cheats_social, aes(x = Metric, y = Value, fill = Metric)) +
   geom_boxplot() +
   scale_fill_manual(values = color_mapping) +  # Apply custom colors
-  facet_wrap(~ Treatment, scales = "free_y", nrow = 1,  # Force single row layout
+  facet_wrap(~ Treatment, scales = "fixed", nrow = 1,  # Force single row layout
              labeller = labeller(Treatment = function(x) str_wrap(x, width = 10))) +  # Wrap facet labels
   theme_minimal() +
   labs(x = "",
@@ -224,15 +221,14 @@ plot4 <- ggplot(long_cheats_social, aes(x = Metric, y = Value, fill = Metric)) +
     axis.title.x = element_text(size = 18),  # Increase x-axis title size
     axis.title.y = element_text(size = 20),  # Increase y-axis title size
     strip.text = element_text(size = 18),  # Increase facet label size
-  ) +
-  coord_cartesian(ylim = c(-0.1, 0.2))
+  )
 
-ggsave("social_cheats_boxplot.png", plot = plot4, width = 20, height = 5, dpi = 300, bg = 'white')  # Increase width for better spacing
+ggsave("Figures/social_cheats_boxplot.png", plot = plot4, width = 20, height = 5, dpi = 300, bg = 'white')  # Increase width for better spacing
 
 plot5 <- ggplot(long_cheats_pk, aes(x = Metric, y = Value, fill = Metric)) +
   geom_boxplot() +
   scale_fill_manual(values = color_mapping) +  # Apply custom colors
-  facet_wrap(~ Treatment, scales = "free_y", nrow = 1,  # Force single row layout
+  facet_wrap(~ Treatment, scales = "fixed", nrow = 1,  # Force single row layout
              labeller = labeller(Treatment = function(x) str_wrap(x, width = 10))) +  # Wrap facet labels
   theme_minimal() +
   labs(x = "",
@@ -243,10 +239,9 @@ plot5 <- ggplot(long_cheats_pk, aes(x = Metric, y = Value, fill = Metric)) +
     axis.title.x = element_text(size = 18),  # Increase x-axis title size
     axis.title.y = element_text(size = 20),  # Increase y-axis title size
     strip.text = element_text(size = 18),  # Increase facet label size
-  ) +
-  coord_cartesian(ylim = c(-0.1, 0.2))
+  ) 
 
-ggsave("pk_cheats_boxplot.png", plot = plot5, width = 20, height = 5, dpi = 300, bg = 'white')
+ggsave("Figures/pk_cheats_boxplot.png", plot = plot5, width = 20, height = 5, dpi = 300, bg = 'white')
 
 
 

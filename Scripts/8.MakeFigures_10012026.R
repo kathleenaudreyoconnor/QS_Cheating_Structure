@@ -7,7 +7,18 @@ library(gridExtra)
 library(tidyverse)
 library(tiff)
 
-rm(list = ls())
+label_box <- function(label, x = 0.5, y = 0.07, fontsize = 20, pad = 6) {
+  txt <- textGrob(label, x = x, y = y, just = "center",
+                  gp = gpar(col = "white", fontsize = fontsize, fontface = "bold"))
+  box <- rectGrob(x = x, y = y, just = "center",
+                  width  = grobWidth(txt)  + unit(2 * pad, "pt"),
+                  height = grobHeight(txt) + unit(2 * pad, "pt"),
+                  gp = gpar(fill = "black", col = NA))
+  grobTree(box, txt)
+}
+
+
+#rm(list = ls())
 #Make Figure 1
 # Load the images
 img_1A <- readTIFF("Images/Fig1_Images/pao1_rep2_image2.tif")
@@ -19,31 +30,50 @@ img_1F <- readPNG(file.path("boxplots/asocial_controls_boxplot.png"))
 img_1G <- readTIFF("Images/Fig2_Images/pao1gfpmC_rep1_image1.tif")
 img_1H <- readTIFF("Images/Fig2_Images/ssggfpmC_rep2_image1.tif")
 img_1I <- readTIFF("Images/Fig2_Images/5050pao1gfp-ssgmC_rep1_image2.tif")
-img_1J <- readPNG(file.path("boxplots/social_controls_boxplot.png"))
+img_1J <- readPNG(file.path("Figures/social_controls_boxplot.png"))
 
 # Create labeled graphical objects (grobs) for each image with margins
 Fig_1A <- arrangeGrob(
-  grobs = list(rasterGrob(img_1A, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1A, interpolate = TRUE),
+    label_box("PAO1")
+  )),
   top = textGrob("A.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_1B <- arrangeGrob(
-  grobs = list(rasterGrob(img_1B, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1B, interpolate = TRUE),
+    label_box("\u0394ssg")
+  )),
   top = textGrob("B.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
+
 Fig_1C <- arrangeGrob(
-  grobs = list(rasterGrob(img_1C, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1C, interpolate = TRUE),
+    label_box("PAO1::GFP-PAO1::mCherry"),
+    label_box("Asocial", y = 0.93)
+  )),
   top = textGrob("C.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_1D <- arrangeGrob(
-  grobs = list(rasterGrob(img_1D, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1D, interpolate = TRUE),
+    label_box("\u0394ssg::GFP-\u0394ssg::mCherry"),
+    label_box("Asocial", y = 0.93)
+  )),
   top = textGrob("D.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_1E <- arrangeGrob(
-  grobs = list(rasterGrob(img_1E, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1E, interpolate = TRUE),
+    label_box("PAO1::GFP-\u0394ssg::mCherry"),
+    label_box("Asocial", y = 0.93)
+  )),
   top = textGrob("E.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
@@ -52,19 +82,30 @@ Fig_1F <- arrangeGrob(
   top = textGrob("F.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
-
 Fig_1G <- arrangeGrob(
-  grobs = list(rasterGrob(img_1G, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1G, interpolate = TRUE),
+    label_box("PAO1::GFP-PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("G.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_1H <- arrangeGrob(
-  grobs = list(rasterGrob(img_1H, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1H, interpolate = TRUE),
+    label_box("PAO1::GFP-\u0394ssg::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("H.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_1I <- arrangeGrob(
-  grobs = list(rasterGrob(img_1I, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_1I, interpolate = TRUE),
+    label_box("\u0394ssg::GFP-\u0394ssg::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("I.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
@@ -110,19 +151,25 @@ Fig1 <- grid.arrange(
 
 ggsave("Figures/Fig1_A-J.png", plot = Fig1, width = 15, height = 25, units = "in", dpi = 300, bg = "white")
 
-rm(list = ls()) #clear environment
+rm(list = setdiff(ls(), "label_box"))  # clear environment, keep label_box
 
 #make figure S1
 img_S1A <- readTIFF("Images/Fig1_Images/pao1mCmono_bsa_rep1_image2.tif")
 img_S1B <- readTIFF("Images/Fig1_Images/ssgmCmono_bsa_rep1_image1.tif")
 
 Fig_S1A <- arrangeGrob(
-  grobs = list(rasterGrob(img_S1A, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S1A, interpolate = TRUE),
+    label_box("PAO1::mCherry")
+  )),
   top = textGrob("A.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_S1B <- arrangeGrob(
-  grobs = list(rasterGrob(img_S1B, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S1B, interpolate = TRUE),
+    label_box("\u0394ssg::mCherry")
+  )),
   top = textGrob("B.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
@@ -137,36 +184,52 @@ FigS1 <- grid.arrange(
   heights = unit(c(5), "in")
 )
 
-ggsave("Figures/FigS1.png", plot = FigS1, width = 10, height = 5, units = "in", dpi = 300, bg = "white")
+ggsave("Figures/FigS1.png", plot = FigS1, width = 10, height = 6, units = "in", dpi = 300, bg = "white")
 
-rm(list = ls()) #clear environment
+rm(list = setdiff(ls(), "label_box"))  # clear environment, keep label_box
 #Make Figure 2
 # Load the images
 img_2A <- readTIFF("Images/Fig3_Images/pao150-50lasRrhlR_rep3_image1.tif")
 img_2B <- readTIFF("Images/Fig3_Images/ssg50-50lasRrhlRssg_rep2_image1.tif")
 img_2C <- readTIFF("Images/Fig3_Images/pao150-50lasRrhlRssg_rep3_image1.tif")
 img_2D <- readTIFF("Images/Fig3_Images/ssg50-50lasRrhlR_rep2_image1.tif")
-img_2E <- readPNG(file.path("boxplots/asocial_cheats_boxplot.png"))
+img_2E <- readPNG(file.path("Figures/asocial_cheats_boxplot.png"))
 
 
 # Create labeled graphical objects (grobs) for each image with margins
 Fig_2A <- arrangeGrob(
-  grobs = list(rasterGrob(img_2A, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_2A, interpolate = TRUE),
+    label_box("PAO1::GFP-\u0394lasR\u0394rhlR::mCherry"),
+    label_box("Asocial", y = 0.93)
+  )),
   top = textGrob("A.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_2B <- arrangeGrob(
-  grobs = list(rasterGrob(img_2B, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_2B, interpolate = TRUE),
+    label_box("\u0394ssg::GFP-\u0394lasR\u0394rhlR::mCherry"),
+    label_box("Asocial", y = 0.93)
+  )),
   top = textGrob("B.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_2C <- arrangeGrob(
-  grobs = list(rasterGrob(img_2C, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_2C, interpolate = TRUE),
+    label_box("PAO1::GFP-\u0394lasR\u0394rhlR\u0394ssg::mCherry"),
+    label_box("Asocial", y = 0.93)
+  )),
   top = textGrob("C.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_2D <- arrangeGrob(
-  grobs = list(rasterGrob(img_2D, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_2D, interpolate = TRUE),
+    label_box("\u0394ssg::GFP-\u0394lasR\u0394rhlR\u0394ssg::mCherry"),
+    label_box("Asocial", y = 0.93)
+  )),
   top = textGrob("D.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
@@ -196,7 +259,7 @@ Fig2 <- grid.arrange(
 ggsave("Figures/Fig2A-E.png", plot = Fig2, width = 20, height = 10, units = "in", dpi = 300, bg = "white")
 
 
-rm(list = ls()) #clear environment
+rm(list = setdiff(ls(), "label_box"))  # clear environment, keep label_box
 
 #Make Figure 3
 # Load the images
@@ -210,47 +273,79 @@ img_3F <- readTIFF("Images/Fig4_Images/ssggfp50-50lasRrhlRssgmC-bsa1caa0.05_rep1
 img_3G <- readTIFF("Images/Fig4_Images/pao1gfp50-50lasRrhlRssg-bsa1caa0.05_rep2_image2.tif")
 img_3H <- readTIFF("Images/Fig4_Images/ssggfp50-50lasRrhlRmC-bsa1caa0.05_rep3_image1.tif")
 
-img_3I <- readPNG(file.path("boxplots/social_cheats_boxplot.png"))
+img_3I <- readPNG(file.path("Figures/social_cheats_boxplot.png"))
 
 
 # Create labeled graphical objects (grobs) for each image with margins
 Fig_3A <- arrangeGrob(
-  grobs = list(rasterGrob(img_3A, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3A, interpolate = TRUE),
+    label_box("PAO1::GFP"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("A.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_3B <- arrangeGrob(
-  grobs = list(rasterGrob(img_3B, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3B, interpolate = TRUE),
+    label_box("\u0394ssg"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("B.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_3C <- arrangeGrob(
-  grobs = list(rasterGrob(img_3C, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3C, interpolate = TRUE),
+    label_box("\u0394lasR\u0394rhlR::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("C.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_3D <- arrangeGrob(
-  grobs = list(rasterGrob(img_3D, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3D, interpolate = TRUE),
+    label_box("\u0394lasR\u0394rhlR\u0394ssg::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("D.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_3E <- arrangeGrob(
-  grobs = list(rasterGrob(img_3E, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3E, interpolate = TRUE),
+    label_box("PAO1::GFP\n\u0394lasR\u0394rhlR::mCherry", y = 0.1),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("E.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_3F <- arrangeGrob(
-  grobs = list(rasterGrob(img_3F, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3F, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y = 0.1),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("F.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_3G <- arrangeGrob(
-  grobs = list(rasterGrob(img_3G, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3G, interpolate = TRUE),
+    label_box("PAO1::GFP\n\u0394lasR\u0394rhlR\u0394ssg::mCherry",y=0.1),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("G.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_3H <- arrangeGrob(
-  grobs = list(rasterGrob(img_3H, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_3H, interpolate = TRUE),
+    label_box("\u0394ssg::GFP-\n\u0394lasR\u0394rhlR::mCherry", y=0.1),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("H.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
@@ -285,47 +380,63 @@ Fig3 <- grid.arrange(
 ggsave("Figures/Fig3_A-J.png", plot = Fig3, width = 20, height = 15, units = "in", dpi = 300, bg = "white")
 
 
-rm(list = ls()) #clear environment
+rm(list = setdiff(ls(), "label_box"))  # clear environment, keep label_box
 
-#supp Figure s4
+#supp Figure s2
 
 img_S2A <- readPNG(file.path("od_data/PK_titration.png"))
 
-img_S2A <- readTIFF("Images/Fig4_Images/pao1gfp50-50lasRrhlRmC-pk0.5_rep3_image1.tif")
-img_S2B <- readTIFF("Images/Fig4_Images/ssggfp50-50lasRrhlRssgmC-pk0.5_rep2_image1.tif")
-img_S2D <- readTIFF("Images/Fig4_Images/pao1gfp50-50lasRrhlRssg-pk0.,5_rep2_image1.tif")
+img_S2B <- readTIFF("Images/Fig4_Images/pao1gfp50-50lasRrhlRmC-pk0.5_rep3_image1.tif")
+img_S2D <- readTIFF("Images/Fig4_Images/ssggfp50-50lasRrhlRssgmC-pk0.5_rep2_image1.tif")
+img_S2C <- readTIFF("Images/Fig4_Images/pao1gfp50-50lasRrhlRssg-pk0.,5_rep2_image1.tif")
 img_S2E <- readTIFF("Images/Fig4_Images/ssggfp50-50lasRrhlRmC-pk0.5_rep2_image1.tif")
 
-img_S2F <- readPNG(file.path("boxplots/pk_cheats_boxplot.png"))
+img_S2F <- readPNG(file.path("Figures/pk_cheats_boxplot.png"))
 
 # Create labeled graphical objects (grobs) for each image with margins
 Fig_S2A <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3A, interpolate = TRUE)),
+  grobs = list(rasterGrob(img_S2A, interpolate = TRUE)),
   top = textGrob("A.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_S2B <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3B, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S2E, interpolate = TRUE),
+    label_box("PAO1::GFP\n\u0394lasR\u0394rhlR::mCherry", y=0.1),
+    label_box("Proteinase K", y = 0.93)
+  )),
   top = textGrob("B.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S2C <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3C, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S2C, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.1),
+    label_box("Proteinase K", y = 0.93)
+  )),
   top = textGrob("C.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S2D <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3D, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S2D, interpolate = TRUE),
+    label_box("PAO1::GFP\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.1),
+    label_box("Proteinase K", y = 0.93)
+  )),
   top = textGrob("D.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S2E <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3E, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S2E, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n\u0394lasR\u0394rhlR::mCherry", y=0.1),
+    label_box("Proteinase K", y = 0.93)
+  )),
   top = textGrob("E.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S2F <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3F, interpolate = TRUE)),
+  grobs = list(rasterGrob(img_S2F, interpolate = TRUE)),
   top = textGrob("F.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
@@ -353,11 +464,11 @@ FigS2 <- grid.arrange(
   heights = unit(c(5, 5, 5), "in")
 )
 
-ggsave("Figures/FigS2_A-F.png", plot = FigS2, width = 20, height = 20, units = "in", dpi = 300, bg = "white")
+ggsave("Figures/FigS2_A-F.png", plot = FigS2, width = 20, height = 15, units = "in", dpi = 300, bg = "white")
 
 
 
-rm(list = ls()) #clear environment
+rm(list = setdiff(ls(), "label_box"))  # clear environment, keep label_box
 
 #Make Figure 4
 # Load the images
@@ -377,67 +488,115 @@ img_4J <- readTIFF("Images/Fig5_Images/ssggfp100-1lasRrhlRmC-bsa1caa0.05_rep3_im
 img_4K <- readTIFF("Images/Fig5_Images/ssggfp10-1lasRrhlRmC-bsa1caa0.05_rep2_image2.tif")
 img_4L <- readTIFF("Images/Fig5_Images/ssggfp50-50lasRrhlRmC-bsa1caa0.05_rep3_image1.tif")
 
-img_4M <- readPNG(file.path("cheaterfitness/CheaterFitness.png"))
+img_4M <- readPNG(file.path("Figures//CheaterFitness.png"))
 
 
 # Create labeled graphical objects (grobs) for each image with margins
 Fig_4A <- arrangeGrob(
-  grobs = list(rasterGrob(img_4A, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4A, interpolate = TRUE),
+    label_box("PAO1::GFP\n100-1\n\u0394lasR\u0394rhlR::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("A.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_4B <- arrangeGrob(
-  grobs = list(rasterGrob(img_4B, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4B, interpolate = TRUE),
+    label_box("PAO1::GFP\n10-1\n\u0394lasR\u0394rhlR::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("B.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4C <- arrangeGrob(
-  grobs = list(rasterGrob(img_4C, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4C, interpolate = TRUE),
+    label_box("PAO1::GFP\n50-50\n\u0394lasR\u0394rhlR::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("C.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4D <- arrangeGrob(
-  grobs = list(rasterGrob(img_4D, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4D, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n100-1\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("D.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4E <- arrangeGrob(
-  grobs = list(rasterGrob(img_4E, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4E, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n10-1\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("E.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4F <- arrangeGrob(
-  grobs = list(rasterGrob(img_4F, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4F, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n50-50\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("F.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4G <- arrangeGrob(
-  grobs = list(rasterGrob(img_4G, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4G, interpolate = TRUE),
+    label_box("PAO1::GFP\n100-1\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("G.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4H <- arrangeGrob(
-  grobs = list(rasterGrob(img_4H, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4H, interpolate = TRUE),
+    label_box("PAO1::GFP\n10-1\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("H.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4I <- arrangeGrob(
-  grobs = list(rasterGrob(img_4I, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4I, interpolate = TRUE),
+    label_box("PAO1::GFP\n50-50\n\u0394lasR\u0394rhlR\u0394ssg::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("I.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4J <- arrangeGrob(
-  grobs = list(rasterGrob(img_4J, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4J, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n100-1\n\u0394lasR\u0394rhlR::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("J.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4K <- arrangeGrob(
-  grobs = list(rasterGrob(img_4K, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4K, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n10-1\n\u0394lasR\u0394rhlR::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("K.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_4L <- arrangeGrob(
-  grobs = list(rasterGrob(img_4L, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_4L, interpolate = TRUE),
+    label_box("\u0394ssg::GFP\n50-50\n\u0394lasR\u0394rhlR::mCherry", y=0.15),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("L.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
@@ -462,17 +621,17 @@ Fig4 <- grid.arrange(
     c(13, 13, 13)   # Row 5 (spans entire width)
   ),
   widths = unit(c(5, 5, 5), "in"),  # Adjust column widths for A-L
-  heights = unit(c(5, 5, 5, 5, 5), "in")  # Adjust row heights, with M larger
+  heights = unit(c(5, 5, 5, 5, 7), "in")  # Adjust row heights, with M larger
 )
 
 # Save figure 4
-ggsave("Figures/Fig4_A-M.png", plot = Fig4, width = 15, height = 25, units = "in", dpi = 300, bg = "white")
+ggsave("Figures/Fig4_A-M.png", plot = Fig4, width = 15, height = 27, units = "in", dpi = 300, bg = "white")
 
-#make supp 5
+#make supp 3
 
-rm(list = ls()) #clear environment
+rm(list = setdiff(ls(), "label_box"))  # clear environment, keep label_box
 
-#make figure S6
+#make figure S3
 img_S3A <- readTIFF(file.path("Images/Fig6_Images/ssgvspao1_invasion_1qsm2/RGB/pao1mC100-1ssggfp-qsm2_rep1_image1.tif"))
 img_S3B <- readTIFF(file.path("Images/Fig6_Images/ssgvspao1_invasion_1qsm2/RGB/pao1mC10-1ssggfp-qsm2_rep1_image1.tif"))
 img_S3C <- readTIFF(file.path("Images/Fig6_Images/ssgvspao1_invasion_1qsm2/RGB/pao1mC50-50ssggfp-qsm2_rep2_image2.tif"))
@@ -481,75 +640,110 @@ img_S3D <- readTIFF(file.path("Images/Fig6_Images/ssgvspao1_invasion_1qsm2/RGB/p
 img_S3E <- readTIFF(file.path("Images/Fig6_Images/ssgvspao1_invasion_1qsm2/RGB/pao1mC1-10ssggfp-qsm2_rep1_image2.tif"))
 img_S3F <- readTIFF(file.path("Images/Fig6_Images/ssgvspao1_invasion_1qsm2/RGB/pao1mC50-50ssggfp-qsm2_rep2_image1.tif"))
 
-img_S3G <- readPNG(file.path("cheaterfitness/Invasion.png"))
+img_S3G <- readTIFF(file.path("Images/Fig6_Images/pao1invasionwbpL07122023/RGB/wbpLgfp100-1pao1mC_rep2_image2.tif"))
+img_S3H <- readTIFF(file.path("Images/Fig6_Images/pao1invasionwbpL07122023/RGB/wbpLgfp10-1pao1mC_rep2_image2.tif"))
+img_S3I <- readTIFF(file.path("Images/Fig6_Images/pao1invasionwbpL07122023/RGB/wbpLgfp50-50pao1mC_rep2_image2.tif"))
 
-img_S3H <- readTIFF(file.path("Images/Fig6_Images/pao1invasionwbpL07122023/RGB/wbpLgfp100-1pao1mC_rep2_image2.tif"))
-img_S3I <- readTIFF(file.path("Images/Fig6_Images/pao1invasionwbpL07122023/RGB/wbpLgfp10-1pao1mC_rep2_image2.tif"))
-img_S3J <- readTIFF(file.path("Images/Fig6_Images/pao1invasionwbpL07122023/RGB/wbpLgfp50-50pao1mC_rep2_image2.tif"))
+img_S3J <- readPNG(file.path("Figures/Invasion.png"))
 
 
 # Create labeled graphical objects (grobs) for each image with margins
 Fig_S3A <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3A, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S3A, interpolate = TRUE),
+    label_box("\u0394ssg::GFP 1-100 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("A.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
 Fig_S3B <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3B, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S3B, interpolate = TRUE),
+    label_box("\u0394ssg::GFP 1-10 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("B.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S3C <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3C, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S3C, interpolate = TRUE),
+    label_box("\u0394ssg::GFP 50-50 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("C.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S3D <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3D, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S3D, interpolate = TRUE),
+    label_box("\u0394ssg::GFP 100-1 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("D.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S3E <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3E, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S3E, interpolate = TRUE),
+    label_box("\u0394ssg::GFP 10-1 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("E.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 Fig_S3F <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3F, interpolate = TRUE)),
+  grobs = list(grobTree(
+    rasterGrob(img_S3A, interpolate = TRUE),
+    label_box("\u0394ssg::GFP 50-50 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("F.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
-Fig_S3G <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3G, interpolate = TRUE)),
-  top = textGrob("J.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
-  padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
-)
 
-Fig_S3H <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3H, interpolate = TRUE)),
+Fig_S3G <- arrangeGrob(
+  grobs = list(grobTree(
+    rasterGrob(img_S3G, interpolate = TRUE),
+    label_box("\u0394wbpL::GFP 100-1 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("G.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")  # Add margins around the image
 )
-Fig_S3I <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3I, interpolate = TRUE)),
+Fig_S3H <- arrangeGrob(
+  grobs = list(grobTree(
+    rasterGrob(img_S3H, interpolate = TRUE),
+    label_box("\u0394wbpL::GFP 10-1 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("H.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
-Fig_S3J <- arrangeGrob(
-  grobs = list(rasterGrob(img_S3J, interpolate = TRUE)),
+Fig_S3I <- arrangeGrob(
+  grobs = list(grobTree(
+    rasterGrob(img_S3I, interpolate = TRUE),
+    label_box("\u0394wbpL::GFP 50-50 PAO1::mCherry"),
+    label_box("Social", y = 0.93)
+  )),
   top = textGrob("I.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
   padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
 )
 
-
+Fig_S3J <- arrangeGrob(
+  grobs = list(rasterGrob(img_S2J, interpolate = TRUE)),
+  top = textGrob("J.", x = 0.05, y = 0.95, just = c("left", "top"), gp = gpar(fontsize = 20, fontface = "bold")),
+  padding = unit(c(-0.5, -0.5, -0.5, -0.5), "lines")
+)
 
 row1 <- arrangeGrob(Fig_S3A, Fig_S3B, Fig_S3C, ncol = 3)
 row2 <- arrangeGrob(Fig_S3D, Fig_S3E, Fig_S3F, ncol = 3)
-row3 <- arrangeGrob(Fig_S3H, Fig_S3I, Fig_S3J, ncol = 3)
+row3 <- arrangeGrob(Fig_S3G, Fig_S3H, Fig_S3I, ncol = 3)
 
 
 row4 <- arrangeGrob(
-  Fig_S3G,
+  Fig_S3J,
   ncol = 1,
   widths = unit(c(4), "null")
 )  
@@ -558,10 +752,10 @@ row4 <- arrangeGrob(
 FigS3 <- grid.arrange(
   row1, row2, row3, row4,
   ncol = 1,
-  heights = unit(c(5, 5, 5, 5), "in")
+  heights = unit(c(5, 5, 5, 7), "in")
 )
 
-ggsave("Figures/FigS3_A-J.png", plot = FigS3, width = 15, height = 20, units = "in", dpi = 300, bg = "white")
+ggsave("Figures/FigS3_A-J.png", plot = FigS3, width = 15, height = 22, units = "in", dpi = 300, bg = "white")
 
 
 
